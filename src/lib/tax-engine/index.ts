@@ -71,9 +71,21 @@ export function calculateTax(input: TaxEngineInput): TaxEngineResult {
   const specialMap = new Map<string, SpecialRate>(
     taxConfig.specialRates.map((r) => [r.id, r]),
   );
-  const specialItems = (input.specialRateIncome ?? []).filter(
-    (item) => asNonNegative(item.amount) > 0,
-  );
+  // Aggregate by rate id first: annual exemptions such as the ₹1,25,000
+  // section 112A limit apply once per income type, not once per input entry.
+  const specialAmounts = new Map<string, number>();
+  for (const item of input.specialRateIncome ?? []) {
+    const amount = asNonNegative(item.amount);
+    if (amount <= 0) continue;
+    specialAmounts.set(
+      item.specialRateId,
+      (specialAmounts.get(item.specialRateId) ?? 0) + amount,
+    );
+  }
+  const specialItems = Array.from(specialAmounts, ([specialRateId, amount]) => ({
+    specialRateId,
+    amount,
+  }));
   let specialRateIncomeTotal = 0;
   let specialRateTax = 0;
   let specialRateExcludedFromRebate = 0;

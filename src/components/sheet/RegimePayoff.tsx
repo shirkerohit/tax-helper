@@ -60,8 +60,8 @@ export function RegimePayoff() {
                 “Old or new - which one is actually mine?”
             </h2>
             <p className="mt-1 text-sm text-gray-500">
-                Tell me three things. I’ll run both options through the real tax
-                engine and show you the likely-lower one - and why.
+                Tell me three things. I’ll run both options through the site’s
+                tax engine and show you the likely-lower one - and why.
             </p>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -125,6 +125,11 @@ export function RegimePayoff() {
                 >
                     See exactly why, step by step →
                 </Link>
+                <p className="mt-3 border-t border-gray-100 pt-2 text-xs text-gray-500">
+                    A simplified estimate for the year shown. Rules and eligible
+                    deductions can change - confirm for your tax year before
+                    filing.
+                </p>
             </div>
             <StickyNote title="Two silent defaults at work">
                 Unticking “I earn a salary” removes the standard deduction (it

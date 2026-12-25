@@ -5,7 +5,7 @@ import { pageMetadata } from '../../lib/seo';
 export const metadata = pageMetadata({
   title: 'Sources',
   description:
-    'Every tax fact on this site, with the official government source it was checked against and the date it was last verified.',
+    'Government sources used for the figures and rules in Tax Helper, with the date each was last checked.',
   path: '/sources',
 });
 

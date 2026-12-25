@@ -152,4 +152,6 @@ export const ty2026_27: TaxPeriodConfig = {
 
 export const taxPeriods: TaxPeriodConfig[] = [ay2026_27, ty2026_27];
 
-export const activeTaxPeriod: TaxPeriodConfig = ay2026_27;
+// The current tax year for a 2026-27 launch. Both periods use the same slab
+// structure after Budget 2026, but the governing Act and period differ.
+export const activeTaxPeriod: TaxPeriodConfig = ty2026_27;

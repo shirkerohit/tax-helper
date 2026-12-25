@@ -1,12 +1,25 @@
 import { sourceDirectory } from "../data/tax-years/2026-27/sources";
 
-/**
- * Absolute site origin. Set NEXT_PUBLIC_SITE_URL in the hosting environment;
- * the localhost fallback keeps local builds and OG metadata valid.
- */
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-).replace(/\/$/, "");
+const localhostFallback = "http://localhost:3000";
+
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+if (
+  process.env.NODE_ENV === "production" &&
+  (!configuredSiteUrl || configuredSiteUrl === localhostFallback)
+) {
+  // Fail loudly at build time: robots.txt, sitemap.xml, canonical and OG URLs
+  // are all baked into the static export, so a localhost fallback would ship
+  // broken SEO rather than merely look wrong locally.
+  throw new Error(
+    "NEXT_PUBLIC_SITE_URL must be set to the public site origin when building for production. " +
+      "It is baked into robots.txt, sitemap.xml and canonical URLs in the static export.",
+  );
+}
+
+export const siteUrl = (configuredSiteUrl ?? localhostFallback).replace(
+  /\/$/,
+  "");
 
 /**
  * Latest date any tax fact on the site was checked against its official

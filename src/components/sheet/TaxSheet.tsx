@@ -76,9 +76,9 @@ function SheetBody() {
                             />
                         ) : browse ? (
                             <p className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-500">
-                                You are browsing the full sheet. Every topic is
-                                shown; tap a card for its detail and official
-                                source.
+                                You are browsing the full sheet. All topics are
+                                shown; tap a card for its detail and the linked
+                                government source.
                             </p>
                         ) : (
                             <CompletionSummary

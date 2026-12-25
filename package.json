@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "npx tsx --test tests/tax-engine.test.ts",
     "validate-content": "npx tsx scripts/validate-content.ts",
-    "validate-links": "npx tsx scripts/validate-links.ts"
+    "validate-links": "npx tsx scripts/validate-links.ts",
+    "deploy": "npm run build && npx http-server out -p 8080"
   },
   "dependencies": {
     "next": "16.3.4",

@@ -14,14 +14,14 @@ export function LandingGate({
                     A short story about your tax year
                 </p>
                 <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
-                    The tax guide you wish you had earlier. Let's understand
+                    The tax guide you wish you had earlier. Let&apos;s understand
                     your money.
                 </h1>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-500">
                     Not a manual, not a calculator dump. Four short chapters
-                    built from the exact confusions first-time filers report -
-                    each ends with one clear next step. Every claim carries its
-                    official source.
+                    built around common confusions first-time filers report -
+                    each ends with one clear next step. Key rules link to the
+                    government source they draw from.
                 </p>
                 <div className="mt-8 space-y-3">
                     {[

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { knowledgeRevisionOn, siteUrl } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 const lastModified = new Date(`${knowledgeRevisionOn}T00:00:00Z`);
 
 const routes: Array<{

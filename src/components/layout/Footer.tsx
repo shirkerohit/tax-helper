@@ -9,14 +9,14 @@ export default function Footer() {
                     <div className="flex flex-col items-center gap-2 sm:items-start">
                         <Link
                             href="/sources"
-                            title="Every tax rule here is checked against official government sources. See the full list."
+                            title="See the government sources these figures and rules draw from, and when they were last checked."
                             className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 transition-colors hover:border-emerald-300 hover:bg-emerald-100"
                         >
                             <span
                                 aria-hidden="true"
                                 className="h-1.5 w-1.5 rounded-full bg-emerald-500"
                             />
-                            Tax knowledge refreshed on :{" "}
+                            Tax rules last checked on:{" "}
                             <time dateTime={knowledgeRevisionOn}>
                                 {formatRevisionDate(knowledgeRevisionOn)}
                             </time>

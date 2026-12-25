@@ -111,6 +111,21 @@ test("section 112A annual exemption zeroes LTCG up to ₹1.25 lakh", () => {
   assert.equal(r.grossTaxLiability, 0);
 });
 
+test("section 112A exemption is applied once across multiple entries of the same type", () => {
+  const r = calc(1000000, {
+    specialRateIncome: [
+      { specialRateId: "ltcg-equity", amount: 100000 },
+      { specialRateId: "ltcg-equity", amount: 100000 },
+    ],
+  });
+  assert.equal(r.specialRateIncome, 200000);
+  assert.equal(r.totalIncome, 1200000);
+  // 2,00,000 - 1,25,000 = 75,000 taxable at 12.5%
+  assert.equal(r.specialRateTax, 9375);
+  assert.equal(r.rebate, 40000);
+  assert.equal(r.grossTaxLiability, 9750);
+});
+
 test("no rebate is applied at all for mixed special-rate income above threshold", () => {
   const r = calc(1300000, {
     specialRateIncome: [{ specialRateId: "stcg-equity", amount: 200000 }],

@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 import { formatRevisionDate, knowledgeRevisionOn } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export const alt =
   "Tax Helper - a free, source-backed guide to Indian income tax";
 
