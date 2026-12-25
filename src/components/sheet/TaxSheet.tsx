@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { TaxSheetProvider, useTaxSheet } from "./TaxSheetContext";
 import { clearAllTaxHelperStorage } from "../../lib/storage";
@@ -193,46 +194,46 @@ function SheetBody() {
                                         {area === "income" && (
                                             <p className="mt-3 text-sm text-gray-500">
                                                 Money in? Now the key question -{" "}
-                                                <a
+                                                <Link
                                                     href="/regime"
                                                     className="font-semibold text-blue-700 hover:underline"
                                                 >
                                                     old or new regime →
-                                                </a>
+                                                </Link>
                                             </p>
                                         )}
                                         {area === "deductions" && (
                                             <p className="mt-3 text-sm text-gray-500">
                                                 Savings picked? Check{" "}
-                                                <a
+                                                <Link
                                                     href="/documents"
                                                     className="font-semibold text-blue-700 hover:underline"
                                                 >
                                                     which papers prove them →
-                                                </a>
+                                                </Link>
                                             </p>
                                         )}
                                         {area === "documents" && (
                                             <p className="mt-3 text-sm text-gray-500">
                                                 Papers gathered?{" "}
-                                                <a
+                                                <Link
                                                     href="/reconcile"
                                                     className="font-semibold text-blue-700 hover:underline"
                                                 >
                                                     Make the numbers agree →
-                                                </a>
+                                                </Link>
                                             </p>
                                         )}
                                         {area === "reconcile" && (
                                             <p className="mt-3 text-sm text-gray-500">
                                                 Numbers match?{" "}
-                                                <a
+                                                <Link
                                                     href="/prepare"
                                                     className="font-semibold text-blue-700 hover:underline"
                                                 >
                                                     See if you’re ready to file
                                                     →
-                                                </a>
+                                                </Link>
                                             </p>
                                         )}
                                     </section>

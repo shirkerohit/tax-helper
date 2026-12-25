@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export function LandingGate({
     onBegin,
     onBrowse,
@@ -50,7 +52,7 @@ export function LandingGate({
                             href: "/prepare",
                         },
                     ].map((c) => (
-                        <a
+                        <Link
                             key={c.t}
                             href={c.href}
                             onClick={(e) => {
@@ -73,7 +75,7 @@ export function LandingGate({
                                     {c.s}
                                 </span>
                             </span>
-                        </a>
+                        </Link>
                     ))}
                 </div>
                 <button
@@ -100,13 +102,13 @@ export function LandingGate({
                             { href: "/itr", label: "Your ITR" },
                             { href: "/rules", label: "Tax Rules" },
                         ].map((j) => (
-                            <a
+                            <Link
                                 key={j.href}
                                 href={j.href}
                                 className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-gray-700 shadow-sm transition-colors hover:border-blue-300 hover:text-blue-700"
                             >
                                 {j.label}
-                            </a>
+                            </Link>
                         ))}
                     </div>
                 </div>

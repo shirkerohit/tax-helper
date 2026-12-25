@@ -24,7 +24,7 @@ const routes: Array<{
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
-    url: `${siteUrl}${route.path}`,
+    url: `${siteUrl}${route.path === "/" ? "/" : `${route.path}/`}`,
     lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,

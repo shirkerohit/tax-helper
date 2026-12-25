@@ -2,6 +2,7 @@
 
 import { JourneyEngine, type JourneyDefinition } from "@/components/journey";
 import { Suspense } from "react";
+import Link from "next/link";
 import JourneyChoice from "@/components/journey/JourneyChoice";
 import JourneyInfo from "@/components/journey/JourneyInfo";
 import { incomeSources } from "@/data/tax-years/2026-27/income";
@@ -952,7 +953,7 @@ const journey: JourneyDefinition = {
                                         "See which regime saves you more based on your actual deductions.",
                                 },
                             ].map((cta) => (
-                                <a
+                                <Link
                                     key={cta.href}
                                     href={cta.href}
                                     className="group block rounded-xl border border-gray-200 bg-white p-5 transition-all hover:border-blue-200 hover:shadow-sm hover:shadow-blue-50"
@@ -980,7 +981,7 @@ const journey: JourneyDefinition = {
                                             />
                                         </svg>
                                     </div>
-                                </a>
+                                </Link>
                             ))}
                         </div>
                     </div>
